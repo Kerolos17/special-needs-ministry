@@ -4,7 +4,6 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\VisitResource\Pages;
 use App\Models\Beneficiary;
-use App\Models\User;
 use App\Models\Visit;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -93,7 +92,7 @@ class VisitResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('beneficiary.first_name')
                     ->label('Beneficiary')
-                    ->formatStateUsing(fn ($record) => $record->beneficiary->first_name . ' ' . $record->beneficiary->last_name)
+                    ->formatStateUsing(fn ($record) => $record->beneficiary->first_name.' '.$record->beneficiary->last_name)
                     ->searchable(['first_name', 'last_name'])
                     ->sortable(),
                 Tables\Columns\TextColumn::make('user.name')

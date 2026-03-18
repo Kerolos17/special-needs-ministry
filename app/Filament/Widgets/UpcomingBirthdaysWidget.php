@@ -6,7 +6,6 @@ use App\Models\Beneficiary;
 use Filament\Tables;
 use Filament\Tables\Table;
 use Filament\Widgets\TableWidget as BaseWidget;
-use Illuminate\Support\Carbon;
 
 class UpcomingBirthdaysWidget extends BaseWidget
 {
@@ -14,7 +13,7 @@ class UpcomingBirthdaysWidget extends BaseWidget
 
     protected static ?int $sort = 4;
 
-    protected int | string | array $columnSpan = 'full';
+    protected int|string|array $columnSpan = 'full';
 
     public function table(Table $table): Table
     {

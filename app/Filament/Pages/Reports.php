@@ -5,11 +5,11 @@ namespace App\Filament\Pages;
 use App\Models\Beneficiary;
 use App\Models\CriticalCase;
 use App\Models\Visit;
-use Filament\Pages\Page;
 use Filament\Forms;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Forms\Form;
+use Filament\Pages\Page;
 use Illuminate\Support\Carbon;
 
 class Reports extends Page implements HasForms
@@ -25,8 +25,11 @@ class Reports extends Page implements HasForms
     protected static string $view = 'filament.pages.reports';
 
     public ?string $date_from = null;
+
     public ?string $date_to = null;
+
     public ?string $area = null;
+
     public ?string $disability_type = null;
 
     public function mount(): void

@@ -13,7 +13,7 @@ class RecentVisitsWidget extends BaseWidget
 
     protected static ?int $sort = 5;
 
-    protected int | string | array $columnSpan = 'full';
+    protected int|string|array $columnSpan = 'full';
 
     public function table(Table $table): Table
     {
@@ -26,7 +26,7 @@ class RecentVisitsWidget extends BaseWidget
             ->columns([
                 Tables\Columns\TextColumn::make('beneficiary.first_name')
                     ->label('Beneficiary')
-                    ->formatStateUsing(fn ($record) => $record->beneficiary->first_name . ' ' . $record->beneficiary->last_name),
+                    ->formatStateUsing(fn ($record) => $record->beneficiary->first_name.' '.$record->beneficiary->last_name),
                 Tables\Columns\TextColumn::make('user.name')
                     ->label('Volunteer'),
                 Tables\Columns\TextColumn::make('visit_date')

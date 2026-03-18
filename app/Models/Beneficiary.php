@@ -42,7 +42,7 @@ class Beneficiary extends Model
 
     public function getFullNameAttribute(): string
     {
-        return $this->first_name . ' ' . $this->last_name;
+        return $this->first_name.' '.$this->last_name;
     }
 
     public function creator(): BelongsTo
@@ -68,24 +68,26 @@ class Beneficiary extends Model
     public function getWhatsappLinkAttribute(): ?string
     {
         $phone = $this->guardian_phone ?: $this->phone;
-        if (!$phone) {
+        if (! $phone) {
             return null;
         }
         $phone = preg_replace('/[^0-9+]/', '', $phone);
+
         return "https://wa.me/{$phone}";
     }
 
     public function getAgeAttribute(): ?int
     {
-        if (!$this->date_of_birth) {
+        if (! $this->date_of_birth) {
             return null;
         }
+
         return $this->date_of_birth->age;
     }
 
     public function hasUpcomingBirthday(int $days = 30): bool
     {
-        if (!$this->date_of_birth) {
+        if (! $this->date_of_birth) {
             return false;
         }
         $today = now();
@@ -93,6 +95,7 @@ class Beneficiary extends Model
         if ($birthday->isPast()) {
             $birthday->addYear();
         }
+
         return $birthday->diffInDays($today) <= $days;
     }
 }

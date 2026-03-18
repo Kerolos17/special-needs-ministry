@@ -102,7 +102,7 @@ class CriticalCaseResource extends Resource
                     ->sortable(),
                 Tables\Columns\TextColumn::make('beneficiary.first_name')
                     ->label('Beneficiary')
-                    ->formatStateUsing(fn ($record) => $record->beneficiary->first_name . ' ' . $record->beneficiary->last_name)
+                    ->formatStateUsing(fn ($record) => $record->beneficiary->first_name.' '.$record->beneficiary->last_name)
                     ->searchable(),
                 Tables\Columns\TextColumn::make('severity')
                     ->label('Severity')
