@@ -1,0 +1,17 @@
+{
+    "name": "Special Needs Ministry Management System",
+    "short_name": "SNM Ministry",
+    "description": "A management system for special needs ministry - tracking beneficiaries, visits, and cases",
+    "start_url": "/admin",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#3b82f6",
+    "orientation": "any",
+    "icons": [
+        {
+            "src": "/favicon.ico",
+            "sizes": "64x64",
+            "type": "image/x-icon"
+        }
+    ]
+}
